@@ -153,7 +153,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 186, y: 25}
+  m_AnchoredPosition: {x: 180, y: 41}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &105134932
@@ -178,8 +178,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 0
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 740792c5b5766484cb7356ee7ae3c68b, type: 2}
+  m_sharedMaterial: {fileID: -5249246359445460340, guid: 740792c5b5766484cb7356ee7ae3c68b, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -203,8 +203,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 55
-  m_fontSizeBase: 55
+  m_fontSize: 70
+  m_fontSizeBase: 70
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -1170,6 +1170,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 783781045}
     m_Modifications:
+    - target: {fileID: 2297673886509442145, guid: 11f1f729ef1b2c746a6674ace43821c2, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 740792c5b5766484cb7356ee7ae3c68b, type: 2}
+    - target: {fileID: 2297673886509442145, guid: 11f1f729ef1b2c746a6674ace43821c2, type: 3}
+      propertyPath: m_fontStyle
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2297673886509442145, guid: 11f1f729ef1b2c746a6674ace43821c2, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -5249246359445460340, guid: 740792c5b5766484cb7356ee7ae3c68b, type: 2}
+    - target: {fileID: 2297673886509442145, guid: 11f1f729ef1b2c746a6674ace43821c2, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2651925659296094674, guid: 11f1f729ef1b2c746a6674ace43821c2, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
