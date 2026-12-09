@@ -45,7 +45,7 @@ Levels:
 |------|--------|
 | Font(s) | Fredoka (titles and body) |
 | Colours | #B5DFFF (background), #00B103 (buttons), #4289BF (panels and blue accent), #E10000 (lives and warnings), #FFFFFF (text and board) |
-| Button style | Rounded, glossy green with a light border, |
+| Button style | Rounded, glossy green with a light border |
 | Reference resolution | 1080 × 1920 (portrait), Match 0.5 |
 
 ## 6. Project Structure
@@ -97,11 +97,10 @@ Status: Planned / Wireframed / In Unity / Done
 
 ## 10. AI Use
 - Claude (Anthropic): step-by-step guidance for the Unity setup, help structuring this README and planning the DOTween effects.
-- Midjourney: the splash and in-game background images and the Lumi character art.
+- Gemini (Google): the splash and main menu background images, the Lumi character art and the coin icon.
 
 ## 11. Credits & Licences
 - DOTween (Demigiant): animation plugin, free version.
 - Fredoka font: SIL Open Font License 1.1, from Google Fonts.
-- Background images and the Lumi character: generated with Midjourney.
+- Background images, the Lumi character and the coin icon: AI-generated with Gemini (see section 10).
 - Moodboard images are screenshots of other games' UI, used only as references on the Figma board and not in the game.
-- [Add every other image, icon or sound you did not make yourself, with link and licence.]
