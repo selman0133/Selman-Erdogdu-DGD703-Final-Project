@@ -6,9 +6,11 @@ public class SettingsPanel : MonoBehaviour
     [SerializeField] private CanvasGroup canvasGroup;
     [SerializeField] private RectTransform window;
     [SerializeField] private float openDuration = 0.35f;
-    [SerializeField] private float closeDuration = 0.18f;
+    [SerializeField] private float closeDuration = 0.28f;
+    [SerializeField] private float closedScale = 0.5f;
 
-    private Sequence sequence;
+    private Tween fadeTween;
+    private Tween scaleTween;
 
     private void Awake()
     {
@@ -17,30 +19,25 @@ public class SettingsPanel : MonoBehaviour
 
     public void Open()
     {
-        KillSequence();
-
-        canvasGroup.blocksRaycasts = true;
+        KillTweens();
         canvasGroup.interactable = true;
-        canvasGroup.alpha = 0f;
+        canvasGroup.blocksRaycasts = true;
         window.localScale = Vector3.one * 0.6f;
+        canvasGroup.alpha = 0f;
 
-        // Pop in: fade in while the window scales up with a little overshoot
-        sequence = DOTween.Sequence().SetUpdate(true).SetLink(gameObject);
-        sequence.Append(canvasGroup.DOFade(1f, openDuration));
-        sequence.Join(window.DOScale(Vector3.one, openDuration).SetEase(Ease.OutBack));
+        fadeTween = canvasGroup.DOFade(1f, openDuration).SetUpdate(true).SetLink(gameObject);
+        scaleTween = window.DOScale(1f, openDuration).SetEase(Ease.OutBack).SetUpdate(true).SetLink(gameObject);
     }
 
     public void Close()
     {
-        KillSequence();
-
+        KillTweens();
         canvasGroup.interactable = false;
 
-        // Faster on close than on open
-        sequence = DOTween.Sequence().SetUpdate(true).SetLink(gameObject);
-        sequence.Append(canvasGroup.DOFade(0f, closeDuration));
-        sequence.Join(window.DOScale(Vector3.one * 0.8f, closeDuration).SetEase(Ease.InQuad));
-        sequence.OnComplete(SetClosedState);
+        // Fade, pencere küçüldükten sonra tamamen bitsin diye biraz daha yavaş
+        fadeTween = canvasGroup.DOFade(0f, closeDuration).SetEase(Ease.InQuad).SetUpdate(true).SetLink(gameObject);
+        scaleTween = window.DOScale(closedScale, closeDuration).SetEase(Ease.InBack).SetUpdate(true).SetLink(gameObject)
+            .OnComplete(SetClosedState);
     }
 
     private void SetClosedState()
@@ -48,15 +45,12 @@ public class SettingsPanel : MonoBehaviour
         canvasGroup.alpha = 0f;
         canvasGroup.interactable = false;
         canvasGroup.blocksRaycasts = false;
-        window.localScale = Vector3.one * 0.6f;
+        window.localScale = Vector3.one;
     }
 
-    private void KillSequence()
+    private void KillTweens()
     {
-        if (sequence != null)
-        {
-            sequence.Kill();
-            sequence = null;
-        }
+        if (fadeTween != null) fadeTween.Kill();
+        if (scaleTween != null) scaleTween.Kill();
     }
 }

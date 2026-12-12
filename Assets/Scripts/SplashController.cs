@@ -15,6 +15,9 @@ public class SplashController : MonoBehaviour
     [SerializeField] private Image loadingBarFill;
     [SerializeField] private float loadDuration = 3f;
 
+    [Header("Music")]
+    [SerializeField, Range(0.1f, 1f)] private float musicStartProgress = 0.85f;
+
     [Header("Fade out")]
     [SerializeField] private Image fadePanel;
     [SerializeField] private float fadeDuration = 0.6f;
@@ -45,6 +48,9 @@ public class SplashController : MonoBehaviour
         // 2. The loading bar fills from empty to full
         sequence.Append(loadingBarFill.DOFillAmount(1f, loadDuration).SetEase(Ease.InOutSine));
 
+        // The music starts when the bar is almost full
+        sequence.InsertCallback(logoDuration + loadDuration * musicStartProgress, StartMusic);
+
         // 3. "Done" reaction: the bar and the logo punch
         sequence.Append(loadingBar.DOPunchScale(Vector3.one * 0.15f, 0.4f, 6, 0.8f));
         sequence.Join(logo.DOPunchScale(Vector3.one * 0.1f, 0.4f, 6, 0.8f));
@@ -52,5 +58,13 @@ public class SplashController : MonoBehaviour
         // 4. The screen fades out and the Main Menu opens
         sequence.Append(fadePanel.DOFade(1f, fadeDuration));
         sequence.OnComplete(() => SceneManager.LoadScene(nextScene));
+    }
+
+    private void StartMusic()
+    {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.StartMusic();
+        }
     }
 }
