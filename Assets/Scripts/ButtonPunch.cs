@@ -20,6 +20,16 @@ public class ButtonPunch : MonoBehaviour
 
     private void Punch()
     {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayClick();
+        }
+
+        if (GameSettings.VibrationOn)
+        {
+            Vibrate();
+        }
+
         if (breathe != null)
         {
             breathe.Stop();
@@ -29,6 +39,8 @@ public class ButtonPunch : MonoBehaviour
         transform.localScale = baseScale;
 
         transform.DOPunchScale(Vector3.one * punchStrength, duration, 8, 0.8f)
+            .SetUpdate(true)
+            .SetLink(gameObject)
             .OnComplete(() =>
             {
                 transform.localScale = baseScale;
@@ -37,5 +49,12 @@ public class ButtonPunch : MonoBehaviour
                     breathe.Play();
                 }
             });
+    }
+
+    private void Vibrate()
+    {
+#if UNITY_ANDROID || UNITY_IOS
+        Handheld.Vibrate();
+#endif
     }
 }
