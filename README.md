@@ -66,9 +66,9 @@ Assets/
 
 | # | Screen | What's on it | Goes to | Status |
 |---|--------|--------------|---------|--------|
-| 1 | Splash | Lumi logo, loading bar | Main Menu (auto) | Wireframed |
+| 1 | Splash | Lumi logo, loading bar | Main Menu (auto) | Done |
 | 2 | Main Menu | Level button (Level 1), Settings button, total coins | Game, Settings | In Unity |
-| 3 | Settings | Music, Sound and Vibration toggles (on / off), Back | Main Menu | Wireframed |
+| 3 | Settings | Music, Sound and Vibration toggles (on / off), Back (X button) | Main Menu | Done |
 | 4 | Game HUD | Hearts (lives), moves left, level number, sorting progress, Pause button | Pause, Game Over / Win | Wireframed |
 | 5 | Pause | Music, Sound and Vibration toggles, Continue, Main Menu | Game, Main Menu | Wireframed |
 | 6 | Game Over / Win | Level Complete (coins earned, Continue) or Level Failed (Try again) | Main Menu (Continue), Game (Try again) | Wireframed |
@@ -81,12 +81,18 @@ Status: Planned / Wireframed / In Unity / Done
 |---|-------|--------|---------|---------|--------|
 | 1 | Main Menu buttons | Punch scale | Click | DOPunchScale | Done |
 | 2 | Main Menu Level button | Breathing | Always (loop) | DOScale + Yoyo | Done |
-| 3 | Splash bar | Fill, then punch | Scene start | DOFillAmount, DOPunchScale | Planned |
+| 3 | Splash bar | Fill, then punch | Scene start | DOFillAmount, DOPunchScale | Done |
 | 4 | Heart | Shake and shrink | Wrong placement | DOShakeScale, DOScale | Planned |
 | 5 | Wrong shape | Flash red and return | Wrong placement | DOColor, DOMove | Planned |
 | 6 | Progress text | Pop | A shape is sorted | DOPunchScale | Planned |
 | 7 | Game Over / Win panel | Scale in + fade | Level ends | DOScale, DOFade | Planned |
 | 8 | Coin counter | Pop and count up | Level complete | DOPunchScale, DOTween.To | Planned |
+| 9 | Splash logo | Scale up and fade in | Scene start | DOScale (OutBack), DOFade | Done |
+| 10 | Splash screen | Fade to black, then Main Menu opens | Bar full | DOFade, SceneManager | Done |
+| 11 | Settings panel open | Pop and fade in | Settings button | DOScale (OutBack), DOFade | Done |
+| 12 | Settings panel close | Shrink and fade out, faster | X button | DOScale (InBack), DOFade | Done |
+| 13 | Background music | Fades in near the end of the loading bar | Bar ~85% | Coroutine volume fade | Done |
+| 14 | Click feedback | Click sound and vibration (if enabled) | Any button | AudioSource, Handheld.Vibrate | Done |
 
 ## 9. Playtest
 (Filled in class on 17 December.)
@@ -102,5 +108,7 @@ Status: Planned / Wireframed / In Unity / Done
 ## 11. Credits & Licences
 - DOTween (Demigiant): animation plugin, free version.
 - Fredoka font: SIL Open Font License 1.1, from Google Fonts.
+- Music: "Magic Roundabout" by geoffharvey, Pixabay Content License. https://pixabay.com/music/fantasy-dreamy-childrens-magic-roundabout-388479/
+- Click sound: "Interface Sounds" by Kenney (kenney.nl), CC0. https://kenney.nl/assets/interface-sounds
 - Background images, the Lumi character and the coin icon: AI-generated with Gemini (see section 10).
 - Moodboard images are screenshots of other games' UI, used only as references on the Figma board and not in the game.
