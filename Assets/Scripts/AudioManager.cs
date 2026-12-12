@@ -7,6 +7,7 @@ public class AudioManager : MonoBehaviour
 
     [SerializeField] private AudioClip musicClip;
     [SerializeField] private AudioClip clickClip;
+    [SerializeField] private AudioClip coinClip;
     [SerializeField, Range(0f, 1f)] private float musicVolume = 0.5f;
     [SerializeField, Range(0f, 1f)] private float sfxVolume = 1f;
 
@@ -16,6 +17,7 @@ public class AudioManager : MonoBehaviour
 
     private AudioSource musicSource;
     private AudioSource sfxSource;
+    private AudioSource coinSource;
     private bool musicStarted;
     private Coroutine fadeRoutine;
 
@@ -40,6 +42,11 @@ public class AudioManager : MonoBehaviour
         sfxSource = gameObject.AddComponent<AudioSource>();
         sfxSource.playOnAwake = false;
         sfxSource.volume = sfxVolume;
+
+        // Coin sesi ayrı kaynakta: her coinde pitch biraz yükselir, tık sesini etkilemez.
+        coinSource = gameObject.AddComponent<AudioSource>();
+        coinSource.playOnAwake = false;
+        coinSource.volume = sfxVolume;
     }
 
     private void OnEnable()
@@ -77,6 +84,16 @@ public class AudioManager : MonoBehaviour
         if (GameSettings.SoundOn && clickClip != null)
         {
             sfxSource.PlayOneShot(clickClip);
+        }
+    }
+
+    // Coin göstergesine her coin vardığında çalar. pitch 1 = normal, yükseldikçe tizleşir.
+    public void PlayCoin(float pitch = 1f)
+    {
+        if (GameSettings.SoundOn && coinClip != null)
+        {
+            coinSource.pitch = pitch;
+            coinSource.PlayOneShot(coinClip);
         }
     }
 
@@ -120,13 +137,14 @@ public class AudioManager : MonoBehaviour
 
     private IEnumerator FadeRoutine(float target, float duration)
     {
+        float safeDuration = Mathf.Max(0.01f, duration);
         float start = musicSource.volume;
         float time = 0f;
 
-        while (time < duration)
+        while (time < safeDuration)
         {
             time += Time.unscaledDeltaTime;
-            musicSource.volume = Mathf.Lerp(start, target, time / duration);
+            musicSource.volume = Mathf.Lerp(start, target, time / safeDuration);
             yield return null;
         }
 

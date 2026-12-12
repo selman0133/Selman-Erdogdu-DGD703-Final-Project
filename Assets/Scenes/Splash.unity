@@ -937,6 +937,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   musicClip: {fileID: 8300000, guid: 6de8730081da70a46945aea17e170c44, type: 3}
   clickClip: {fileID: 8300000, guid: 36e7959e4c595e146a9ccb0006473821, type: 3}
+  coinClip: {fileID: 8300000, guid: 7c3f602f03572ae41bb9abcabfccf234, type: 3}
   musicVolume: 0.5
   sfxVolume: 1
   playMusicOnStart: 0

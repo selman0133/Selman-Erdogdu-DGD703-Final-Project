@@ -1,0 +1,141 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using TMPro;
+using UnityEngine.UI;
+using DG.Tweening;
+
+public class MainMenuUI : MonoBehaviour
+{
+    [SerializeField] private TMP_Text levelButtonText;
+    [SerializeField] private TMP_Text coinText;
+    [SerializeField] private Sprite coinSprite;      // boşsa altın renkli daire çizilir
+    [SerializeField] private int flyingCoins = 8;
+    [SerializeField] private float coinSize = 70f;
+
+    private void OnEnable()
+    {
+        GameData.ProgressReset += Refresh;
+    }
+
+    private void OnDisable()
+    {
+        GameData.ProgressReset -= Refresh;
+    }
+
+    private void Start()
+    {
+        Time.timeScale = 1f;
+
+        if (GameData.PendingCoinGain > 0 && coinText != null)
+        {
+            PlayCoinReward();
+        }
+        else
+        {
+            Refresh();
+        }
+    }
+
+    // Level kazanınca: coinler ekranın ortasından toplam coin göstergesine uçar.
+    private void PlayCoinReward()
+    {
+        int gain = GameData.PendingCoinGain;
+        int total = GameData.PendingCoinStart;
+        GameData.PendingCoinGain = 0;
+        GameData.PendingCoinStart = 0;
+
+        if (levelButtonText != null) levelButtonText.text = "LEVEL " + GameData.CurrentLevel;
+        coinText.text = total.ToString();
+
+        Canvas canvas = coinText.canvas != null ? coinText.canvas.rootCanvas : null;
+        if (canvas == null)
+        {
+            coinText.text = GameData.Coins.ToString();
+            return;
+        }
+
+        int count = Mathf.Max(1, flyingCoins);
+        int perCoin = Mathf.Max(1, gain / count);
+        Vector3 target = coinText.transform.position;
+        Vector3 start = canvas.transform.position;
+        int reached = 0;
+
+        for (int i = 0; i < count; i++)
+        {
+            GameObject go = new GameObject("FlyingCoin", typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(canvas.transform, false);
+            go.transform.SetAsLastSibling();
+
+            RectTransform rt = (RectTransform)go.transform;
+            rt.sizeDelta = Vector2.one * coinSize;
+            rt.position = start + new Vector3(Random.Range(-120f, 120f), Random.Range(-60f, 120f), 0f);
+            rt.localScale = Vector3.zero;
+
+            Image img = go.GetComponent<Image>();
+            img.raycastTarget = false;
+            if (coinSprite != null)
+            {
+                img.sprite = coinSprite;
+                img.preserveAspect = true;
+            }
+            else
+            {
+                img.sprite = ShapeSprites.Circle;
+                img.color = new Color(1f, 0.76f, 0.1f, 1f);
+            }
+
+            float delay = 0.5f + i * 0.08f;
+            Sequence seq = DOTween.Sequence().SetLink(go);
+            seq.AppendInterval(delay);
+            seq.Append(rt.DOScale(1f, 0.15f).SetEase(Ease.OutBack));
+            seq.Append(rt.DOMove(target, 0.55f).SetEase(Ease.InCubic));
+            seq.OnComplete(() =>
+            {
+                reached++;
+                if (AudioManager.Instance != null) AudioManager.Instance.PlayCoin(1f + reached * 0.06f);
+                total += (reached == count) ? gain - perCoin * (count - 1) : perCoin;
+                if (coinText != null)
+                {
+                    coinText.text = Mathf.Min(total, GameData.Coins).ToString();
+                    coinText.transform.DOKill(true);
+                    coinText.transform.DOPunchScale(Vector3.one * 0.2f, 0.25f, 6, 0.8f).SetLink(coinText.gameObject);
+                }
+                Destroy(go);
+            });
+        }
+    }
+
+    private void Refresh()
+    {
+        GameData.PendingCoinGain = 0;
+        if (levelButtonText != null)
+        {
+            levelButtonText.text = "LEVEL " + GameData.CurrentLevel;
+        }
+
+        if (coinText != null)
+        {
+            coinText.text = GameData.Coins.ToString();
+            coinText.transform.DOPunchScale(Vector3.one * 0.25f, 0.4f, 8, 0.8f).SetLink(coinText.gameObject);
+        }
+    }
+
+    public void OnLevelPressed()
+    {
+        GameData.PlayLevel = GameData.CurrentLevel;
+        DOVirtual.DelayedCall(0.3f, () => SceneManager.LoadScene("Game"), true).SetLink(gameObject);
+    }
+
+    public void OnQuitPressed()
+    {
+        DOVirtual.DelayedCall(0.3f, QuitGame, true).SetLink(gameObject);
+    }
+
+    private void QuitGame()
+    {
+        Application.Quit();
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#endif
+    }
+}
