@@ -12,6 +12,25 @@ public class MainMenuUI : MonoBehaviour
     [SerializeField] private int flyingCoins = 8;
     [SerializeField] private float coinSize = 70f;
 
+    [Header("Exit button (opens under the settings gear)")]
+    [SerializeField] private RectTransform exitButton;
+    [SerializeField] private SettingsPanel settingsPanel;
+
+    private CanvasGroup exitGroup;
+    private Vector2 exitRestPosition;
+    private bool exitShown;
+
+    private void Awake()
+    {
+        if (exitButton != null)
+        {
+            exitGroup = exitButton.GetComponent<CanvasGroup>();
+            if (exitGroup == null) exitGroup = exitButton.gameObject.AddComponent<CanvasGroup>();
+            exitRestPosition = exitButton.anchoredPosition;
+            exitButton.gameObject.SetActive(false);
+        }
+    }
+
     private void OnEnable()
     {
         GameData.ProgressReset += Refresh;
@@ -118,6 +137,43 @@ public class MainMenuUI : MonoBehaviour
             coinText.text = GameData.Coins.ToString();
             coinText.transform.DOPunchScale(Vector3.one * 0.25f, 0.4f, 8, 0.8f).SetLink(coinText.gameObject);
         }
+    }
+
+    // Ayar çarkına bağlanır: 1. basış Exit butonunu açar (sonra hep kalır), sonraki basışlar Settings'i açar.
+    public void OnGearPressed()
+    {
+        if (exitButton == null)
+        {
+            if (settingsPanel != null) settingsPanel.Open();
+            return;
+        }
+
+        if (!exitShown)
+        {
+            ShowExit();
+        }
+        else
+        {
+            // Exit yerinde kalır, sadece Settings açılır.
+            if (settingsPanel != null) settingsPanel.Open();
+        }
+    }
+
+    private void ShowExit()
+    {
+        exitShown = true;
+        exitButton.DOKill();
+        exitGroup.DOKill();
+
+        exitButton.gameObject.SetActive(true);
+        exitGroup.alpha = 0f;
+        exitButton.localScale = Vector3.one * 0.5f;
+        exitButton.anchoredPosition = exitRestPosition + new Vector2(0f, 60f);
+
+        exitGroup.DOFade(1f, 0.25f).SetLink(exitButton.gameObject);
+        exitButton.DOScale(1f, 0.35f).SetEase(Ease.OutBack).SetLink(exitButton.gameObject);
+        exitButton.DOAnchorPos(exitRestPosition, 0.35f).SetEase(Ease.OutBack).SetLink(exitButton.gameObject);
+
     }
 
     public void OnLevelPressed()
