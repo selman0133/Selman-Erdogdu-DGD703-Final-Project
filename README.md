@@ -4,8 +4,7 @@
 
 Name: Selman Erdoğdu · Student No: 240404033 · GitHub: selman0133  
 Unity version: 6000.6.10f1  
-Playable build (Windows): https://github.com/selman0133/Selman-Erdogdu-DGD703-Final-Project/releases/tag/v0.2-playtest  
-Gameplay video: (to be added for the final submission)  
+Playable build (Windows): https://github.com/selman0133/Selman-Erdogdu-DGD703-Final-Project/releases/tag/v0.2-playtest
 Figma board: https://www.figma.com/design/6UcTdHCFJu7EVXSyU40bMx/Lumi-Board?node-id=0-1&t=lvgOvzykL5hP6SAA-1  
 
 ## 1. Concept
