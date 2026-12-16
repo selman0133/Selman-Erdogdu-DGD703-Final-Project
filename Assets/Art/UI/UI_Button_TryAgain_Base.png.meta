@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 946b1619f58670b4eabbde787e2bc3c1
+guid: 024f1bb9ed0c5134fa9cf269a641280e
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1207827748402918297
-    second: UI_Button_Continue_0
+      213: 628973327197911060
+    second: UI_Button_TryAgain_Base_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -74,7 +74,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 1024
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -115,7 +115,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: UI_Button_Continue_0
+      name: UI_Button_TryAgain_Base_0
       rect:
         serializedVersion: 2
         x: 0
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9937a6510f013c010800000000000000
-      internalID: 1207827748402918297
+      spriteID: 418b3dc98ef8ab800800000000000000
+      internalID: 628973327197911060
       vertices: []
       indices: 
       edges: []
