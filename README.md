@@ -4,7 +4,7 @@
 
 Name: Selman Erdoğdu · Student No: 240404033 · GitHub: selman0133  
 Unity version: 6000.6.10f1  
-Playable build (Windows): https://github.com/selman0133/Selman-Erdogdu-DGD703-Final-Project/releases/tag/v0.2-playtest
+Playable build (Windows): https://github.com/selman0133/Selman-Erdogdu-DGD703-Final-Project/releases/tag/v0.2-playtest  
 Figma board: https://www.figma.com/design/6UcTdHCFJu7EVXSyU40bMx/Lumi-Board?node-id=0-1&t=lvgOvzykL5hP6SAA-1  
 
 ## 1. Concept
@@ -102,6 +102,7 @@ Status: Planned / Wireframed / In Unity / Done
 | 15 | Win panel | Coin count rolls up to +20 | Level complete | DOTween.To | Done |
 | 16 | Main Menu coins | Coins fly into the total counter, the counter pops and a sound plays with rising pitch | After Continue | DOMove, DOScale, DOPunchScale | Done |
 | 17 | Exit button | Pops out under the gear | First tap on the gear | DOScale (OutBack), DOAnchorPos, DOFade | Done |
+| 18 | Level, Win Continue and Lose Try again buttons | Only the top face presses down, the base stays | Press | DOAnchorPos (OutQuad, OutBack) | Done |
 
 ## 9. Playtest
 (Filled in class on 17 December.)
