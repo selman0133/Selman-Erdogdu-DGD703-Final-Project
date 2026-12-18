@@ -17,7 +17,9 @@ Lumi is a portrait mobile sorting puzzle game. Each level starts with one shape 
 - Moves: every shape that enters a zone counts as one move. Limits: 25 moves in Level 1, 23 in Level 2 and 33 in Level 3.
 - Mistake feedback: the wrong shape flashes red and returns to the middle, and the health bar shakes and loses a heart.
 - Reward: completing a level earns 20 coins. After Continue, the Main Menu shows the coins flying into the total counter with a sound, and the level button shows the next level.
-- Progress is saved. After Level 3 the coins are kept and the level button stays on Level 3. Settings > Reset Progress (with a Yes / No confirmation) sets the game back to Level 1 and 0 coins.
+- Progress is saved. After Level 3 the coins are kept and the level button stays on Level 3. Settings > Reset Progress (with a Cancel / Reset confirmation card) sets the game back to Level 1, 0 coins and no skins, and shows the tutorial again.
+- Shop: coins can be spent on wand skins and shape skins (Classic is free). A bought skin can be equipped and is used in the game.
+- Tutorial: the first time the game is played, a short "How to Play" card explains the controls in 3 steps.
 
 Levels:
 
@@ -50,7 +52,7 @@ Levels:
 |------|--------|
 | Font(s) | Fredoka (titles and body) |
 | Colours | #B5DFFF (background), #00B103 (buttons), #4289BF (panels and blue accent), #E10000 (lives and warnings), #FFFFFF (text and board) |
-| Button style | Rounded, glossy green with a light border (blue for secondary buttons, red for Exit, Reset and Yes / No) |
+| Button style | Rounded, glossy green with a light border (blue for secondary buttons, red for Exit and Reset) |
 | Reference resolution | 1080 × 1920 (portrait), Match 0.5 |
 
 ## 6. Project Structure
@@ -72,12 +74,15 @@ Assets/
 | # | Screen | What's on it | Goes to | Status |
 |---|--------|--------------|---------|--------|
 | 1 | Splash | Lumi logo, loading bar | Main Menu (auto) | Done |
-| 2 | Main Menu | Level button (shows the next level), Settings gear, Exit button (appears after the first tap on the gear), total coins | Game, Settings, Quit | Done |
-| 3 | Settings | Music, Sound and Vibration toggles (on / off), Reset Progress (opens a Yes / No confirm popup), Back (X button) | Main Menu | Done |
+| 2 | Main Menu | Level button (shows the next level), Settings gear, Exit button (appears after the first tap on the gear), total coins, bottom navigation (Shop, Home, Leaderboard) | Game, Settings, Shop, Leaderboard, Quit | Done |
+| 3 | Settings | Music, Sound and Vibration toggles (on / off), Reset Progress (opens a Cancel / Reset confirm card), Back (X button) | Main Menu | Done |
 | 4 | Game | Health bar (3 hearts), moves left, Pause button, wooden table with two sorting zones and the wand | Pause, Win, Lose | Done |
 | 5 | Pause | Music, Sound and Vibration toggles, Continue, Main Menu | Game, Main Menu | Done |
-| 6 | Win | "Level N Completed", coins earned, Continue | Main Menu | Done |
-| 7 | Lose | "Level N Failed", Try again, Main Menu | Game, Main Menu | Done |
+| 6 | Win | "Level N Completed" ribbon, 3 stars that fly in, coins earned, Continue | Main Menu | Done |
+| 7 | Lose | "Level N Failed" ribbon, coins lost, Try again, Main Menu | Game, Main Menu | Done |
+| 8 | Shop | Coin total, preview of the equipped wand and shapes, Wands / Shapes tabs, skin cards with prices, Buy / Equip button, close button | Main Menu | Done |
+| 9 | Leaderboard | "Coming Soon" placeholder page, close button | Main Menu | Placeholder |
+| 10 | Tutorial | "How to Play" card with 3 steps and a "Got it!" button (first game only) | Game | Done |
 
 Status: Planned / Wireframed / In Unity / Done
 
@@ -103,18 +108,44 @@ Status: Planned / Wireframed / In Unity / Done
 | 16 | Main Menu coins | Coins fly into the total counter, the counter pops and a sound plays with rising pitch | After Continue | DOMove, DOScale, DOPunchScale | Done |
 | 17 | Exit button | Pops out under the gear | First tap on the gear | DOScale (OutBack), DOAnchorPos, DOFade | Done |
 | 18 | Level, Win Continue and Lose Try again buttons | Only the top face presses down, the base stays | Press | DOAnchorPos (OutQuad, OutBack) | Done |
+| 19 | All buttons | Darken on hover and darken more on press | Pointer enter / down | DOColor, Unity ColorTint | Done |
+| 20 | All code-made buttons, Lose Main Menu | Shrink and sink in when pressed, spring back on release | Press | DOScale, DOAnchorPos (OutBack) | Done |
+| 21 | Win panel stars | The 3 stars spin and scale in one after another | Win panel opens | DOScale (OutBack), DOLocalRotate | Done |
+| 22 | Win / Lose panels | Rounded card with ribbon pops in at the centre | Level end | DOScale (OutBack), DOFade | Done |
+| 23 | Shop, Leaderboard pages | Fade and scale in, faster close | Bottom navigation | DOFade, DOScale (OutBack / InBack) | Done |
+| 24 | Bottom navigation | The active tab icon grows and lifts up, its label and highlight fade in | Tab change | DOScale, DOAnchorPosY (OutBack), DOFade | Done |
+| 25 | Equip button (Shop) | Breathes only while hovered and sinks when pressed | Hover, press | DOScale, DOAnchorPos | Done |
+| 26 | Reset Progress confirm card | Pops in with a breathing Reset button | Reset Progress | DOScale (OutBack), DOFade | Done |
+| 27 | Tutorial card | Pops in and out | First game | DOScale (OutBack / InBack), DOFade | Done |
 
 ## 9. Playtest
-(Filled in class on 17 December.)
-- Tester: 
-- What confused them:
-- What they liked:
-- What I changed after the test:
+Played in class on 17 December 2026.
 
-Things I want to watch for: whether the tester finds the Exit button (it appears after tapping the gear once), whether pushing shapes with the wand feels natural, and what they expect to happen after finishing Level 3.
+**Testers:** Enes Hoca (instructor) and classmates.
+
+**What confused them:**
+- There was no explanation of how to play (the instructor suggested a small tutorial).
+- Buttons gave very little feedback: it was hard to see which button the pointer was on, and nothing happened when pressing one.
+- The hearts and the Moves icon were too small on the game screen.
+- The Level Completed / Level Failed screens just appeared without an animation.
+- The coins had nothing to be spent on (the instructor suggested a shop).
+- The "Are you sure? Yes / No" box of Reset Progress looked unclear and plain (classmates asked me to change it).
+
+**What they liked:**
+- The buttons and the general look and feel of the game.
+- The overall game: sorting shapes with the wand is easy to understand and fun to play.
+
+**What I changed after the test:**
+- Added a short "How to Play" tutorial card that appears the first time the game is played (3 steps and a "Got it!" button).
+- Made the health bar (hearts) and the Moves badge bigger.
+- All buttons now darken when hovered and darken more when pressed. Buttons also shrink and sink in a little when pressed.
+- Level Completed / Level Failed now pop in animated in the centre, with a ribbon, bigger buttons and 3 stars that fly in one by one on a win.
+- Added a Shop where wand skins and shape skins can be bought with coins, equipped and used in the game.
+- Added a bottom navigation bar (Shop, Home, Leaderboard) and a Leaderboard "Coming Soon" page.
+- Replaced the "Yes / No" box of Reset Progress with a clear confirmation card: a warning badge, the text "All your coins, levels and skins will be lost." and Cancel / Reset buttons.
 
 ## 10. AI Use
-- Claude (Anthropic): step-by-step guidance for the Unity setup, writing and fixing the C# scripts (game logic, wand control, UI panels, DOTween effects), and structuring this README. I designed the screens in Figma and built and tested all the scenes in Unity myself.
+- Claude (Anthropic): step-by-step guidance for the Unity setup, writing and fixing the C# scripts (game logic, wand control, UI panels, DOTween effects), structuring this README, and the features added after the playtest (Shop, tutorial, button feedback and the result screens). I designed the screens in Figma and built and tested all the scenes in Unity myself.
 - Gemini (Google): the splash and main menu background images, the Lumi character art and the coin icon.
 
 ## 11. Credits & Licences
