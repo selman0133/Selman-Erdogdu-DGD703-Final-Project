@@ -9,6 +9,9 @@ public class PopupPanel : MonoBehaviour
     [SerializeField] private float openDuration = 0.35f;
     [SerializeField] private float closeDuration = 0.28f;
     [SerializeField] private float closedScale = 0.5f;
+    [SerializeField] private float startScale = 0.3f;
+    [SerializeField] private float scaleOpenDuration = 0.5f;
+    [SerializeField] private float overshoot = 2.2f;
 
     private Tween fadeTween;
     private Tween scaleTween;
@@ -26,11 +29,11 @@ public class PopupPanel : MonoBehaviour
         IsOpen = true;
         canvasGroup.interactable = true;
         canvasGroup.blocksRaycasts = true;
-        window.localScale = Vector3.one * 0.6f;
+        window.localScale = Vector3.one * startScale;
         canvasGroup.alpha = 0f;
 
         fadeTween = canvasGroup.DOFade(1f, openDuration).SetUpdate(true).SetLink(gameObject);
-        scaleTween = window.DOScale(1f, openDuration).SetEase(Ease.OutBack).SetUpdate(true).SetLink(gameObject);
+        scaleTween = window.DOScale(1f, scaleOpenDuration).SetEase(Ease.OutBack, overshoot).SetUpdate(true).SetLink(gameObject);
     }
 
     public void Close()

@@ -24,13 +24,23 @@ public class ButtonBreathe : MonoBehaviour
         Stop();
     }
 
+    // Butonu büyütmek için: taban ölçeği çarpar, nefes almaya yeni ölçekten devam eder.
+    public void ScaleBase(float factor)
+    {
+        baseScale *= factor;
+        if (isActiveAndEnabled) Play();
+        else transform.localScale = baseScale;
+    }
+
     public void Play()
     {
         Stop();
         transform.localScale = baseScale;
         tween = transform.DOScale(baseScale * scaleAmount, duration)
             .SetEase(Ease.InOutSine)
-            .SetLoops(-1, LoopType.Yoyo);
+            .SetLoops(-1, LoopType.Yoyo)
+            .SetUpdate(true)
+            .SetLink(gameObject);
     }
 
     public void Stop()

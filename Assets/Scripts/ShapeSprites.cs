@@ -9,6 +9,9 @@ public static class ShapeSprites
     private static Sprite circle;
     private static Sprite triangle;
     private static Sprite heart;
+    private static Sprite star;
+    private static Sprite diamond;
+    private static Sprite roundRect;
 
     public static Sprite Circle
     {
@@ -35,6 +38,72 @@ public static class ShapeSprites
             if (heart == null) heart = Build(InHeart);
             return heart;
         }
+    }
+
+    public static Sprite Star
+    {
+        get
+        {
+            if (star == null) star = Build(InStar);
+            return star;
+        }
+    }
+
+    public static Sprite Diamond
+    {
+        get
+        {
+            if (diamond == null) diamond = Build(InDiamond);
+            return diamond;
+        }
+    }
+
+    // Yuvarlatılmış dikdörtgen (mağaza önizlemesinde değnek için).
+    public static Sprite RoundRect
+    {
+        get
+        {
+            if (roundRect == null) roundRect = Build(InRoundRect);
+            return roundRect;
+        }
+    }
+
+    private static bool InDiamond(float x, float y)
+    {
+        return Mathf.Abs(x) / 0.85f + Mathf.Abs(y) / 0.95f <= 1f;
+    }
+
+    private static bool InRoundRect(float x, float y)
+    {
+        float r = 0.5f;
+        float ex = Mathf.Max(Mathf.Abs(x) - (0.95f - r), 0f);
+        float ey = Mathf.Max(Mathf.Abs(y) - (0.95f - r), 0f);
+        return ex * ex + ey * ey <= r * r;
+    }
+
+    // 5 köşeli yıldız: dış yarıçap 0.95, iç yarıçap 0.42.
+    private static bool InStar(float x, float y)
+    {
+        const int points = 10;
+        float[] px = new float[points];
+        float[] py = new float[points];
+        for (int i = 0; i < points; i++)
+        {
+            float radius = (i % 2 == 0) ? 0.95f : 0.42f;
+            float angle = Mathf.PI / 2f + i * Mathf.PI * 2f / points;
+            px[i] = Mathf.Cos(angle) * radius;
+            py[i] = Mathf.Sin(angle) * radius + 0.05f;
+        }
+
+        bool inside = false;
+        for (int i = 0, j = points - 1; i < points; j = i++)
+        {
+            if ((py[i] > y) != (py[j] > y) && x < (px[j] - px[i]) * (y - py[i]) / (py[j] - py[i]) + px[i])
+            {
+                inside = !inside;
+            }
+        }
+        return inside;
     }
 
     private static bool InCircle(float x, float y)
@@ -100,4 +169,4 @@ public static class ShapeSprites
 
         return Sprite.Create(texture, new Rect(0, 0, Size, Size), new Vector2(0.5f, 0.5f), 100f);
     }
-}
+}

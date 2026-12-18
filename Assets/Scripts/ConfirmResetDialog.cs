@@ -16,6 +16,7 @@ public class ConfirmResetDialog : MonoBehaviour
     // Reset Progress butonunun On Click'ine bağlanır.
     public void Show()
     {
+        ConfirmDialogStyler.Apply(dialog, No, Yes);
         dialog.Open();
     }
 

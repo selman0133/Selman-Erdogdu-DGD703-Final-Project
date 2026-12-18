@@ -269,6 +269,8 @@ MonoBehaviour:
   pressDepth: 10
   pressTime: 0.07
   releaseTime: 0.25
+  hoverScale: 1.05
+  pressedColor: {r: 0.78, g: 0.78, b: 0.78, a: 1}
 --- !u!1 &75163607
 GameObject:
   m_ObjectHideFlags: 0
@@ -450,7 +452,7 @@ RectTransform:
   m_GameObject: {fileID: 143809475}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.25, y: 1.25, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 322383319}
@@ -886,7 +888,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: -399}
-  m_SizeDelta: {x: 256, y: 78}
+  m_SizeDelta: {x: 333, y: 101}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &354787781
 MonoBehaviour:
@@ -1350,6 +1352,8 @@ MonoBehaviour:
   pressDepth: 10
   pressTime: 0.07
   releaseTime: 0.25
+  hoverScale: 1.05
+  pressedColor: {r: 0.78, g: 0.78, b: 0.78, a: 1}
 --- !u!1 &676099200
 GameObject:
   m_ObjectHideFlags: 0
@@ -1407,6 +1411,9 @@ MonoBehaviour:
   openDuration: 0.35
   closeDuration: 0.28
   closedScale: 0.5
+  startScale: 0.3
+  scaleOpenDuration: 0.5
+  overshoot: 2.2
 --- !u!225 &676099203
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -3365,6 +3372,9 @@ MonoBehaviour:
   openDuration: 0.35
   closeDuration: 0.28
   closedScale: 0.5
+  startScale: 0.3
+  scaleOpenDuration: 0.5
+  overshoot: 2.2
 --- !u!225 &1621619495
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -4506,6 +4516,9 @@ MonoBehaviour:
   openDuration: 0.35
   closeDuration: 0.28
   closedScale: 0.5
+  startScale: 0.3
+  scaleOpenDuration: 0.5
+  overshoot: 2.2
 --- !u!225 &1988028223
 CanvasGroup:
   m_ObjectHideFlags: 0

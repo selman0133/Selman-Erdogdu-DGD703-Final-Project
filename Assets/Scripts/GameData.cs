@@ -27,8 +27,12 @@ public static class GameData
         {
             PlayerPrefs.SetInt(CoinsKey, Mathf.Max(0, value));
             PlayerPrefs.Save();
+            if (CoinsChanged != null) CoinsChanged();
         }
     }
+
+    // Coin miktarı değişince (mağaza alışverişi gibi) göstergeleri yenilemek için.
+    public static event System.Action CoinsChanged;
 
     // İlerleme sıfırlanınca ana menü yazılarını yenilemek için.
     public static event System.Action ProgressReset;
@@ -39,6 +43,8 @@ public static class GameData
         PlayerPrefs.SetInt(LevelKey, 1);
         PlayerPrefs.SetInt(CoinsKey, 0);
         PlayerPrefs.Save();
+        SkinData.ResetAll();
+        TutorialPanel.ResetSeen();
         PlayLevel = 0;
         PendingCoinGain = 0;
         PendingCoinStart = 0;
@@ -59,4 +65,4 @@ public static class GameData
         // Son levelde kalır (CurrentLevel MaxLevel'i aşamaz). Baştan başlamak için Settings > Reset Progress.
         CurrentLevel = CurrentLevel + 1;
     }
-}
+}

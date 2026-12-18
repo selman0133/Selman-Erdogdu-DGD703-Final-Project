@@ -19,6 +19,7 @@ public class MainMenuUI : MonoBehaviour
     private CanvasGroup exitGroup;
     private Vector2 exitRestPosition;
     private bool exitShown;
+    private bool settingsOpenedWhileShown;
 
     private void Awake()
     {
@@ -34,11 +35,13 @@ public class MainMenuUI : MonoBehaviour
     private void OnEnable()
     {
         GameData.ProgressReset += Refresh;
+        GameData.CoinsChanged += OnCoinsChanged;
     }
 
     private void OnDisable()
     {
         GameData.ProgressReset -= Refresh;
+        GameData.CoinsChanged -= OnCoinsChanged;
     }
 
     private void Start()
@@ -124,6 +127,12 @@ public class MainMenuUI : MonoBehaviour
         }
     }
 
+    // Mağazada alışveriş yapılınca coin yazısı hemen güncellenir.
+    private void OnCoinsChanged()
+    {
+        if (coinText != null) coinText.text = GameData.Coins.ToString();
+    }
+
     private void Refresh()
     {
         GameData.PendingCoinGain = 0;
@@ -151,12 +160,37 @@ public class MainMenuUI : MonoBehaviour
         if (!exitShown)
         {
             ShowExit();
+            settingsOpenedWhileShown = false;
+        }
+        else if (!settingsOpenedWhileShown)
+        {
+            // Exit yerinde kalır, sadece Settings açılır.
+            settingsOpenedWhileShown = true;
+            if (settingsPanel != null) settingsPanel.Open();
         }
         else
         {
-            // Exit yerinde kalır, sadece Settings açılır.
-            if (settingsPanel != null) settingsPanel.Open();
+            // Settings'ten döndükten sonra çarka bir kez daha basınca Exit tekrar gizlenir.
+            HideExit();
         }
+    }
+
+    private void HideExit()
+    {
+        exitShown = false;
+        settingsOpenedWhileShown = false;
+        exitButton.DOKill();
+        exitGroup.DOKill();
+
+        exitGroup.DOFade(0f, 0.2f).SetLink(exitButton.gameObject);
+        exitButton.DOScale(0.5f, 0.25f).SetEase(Ease.InBack).SetLink(exitButton.gameObject);
+        exitButton.DOAnchorPos(exitRestPosition + new Vector2(0f, 60f), 0.25f).SetEase(Ease.InBack).SetLink(exitButton.gameObject)
+            .OnComplete(() =>
+            {
+                exitButton.gameObject.SetActive(false);
+                exitButton.localScale = Vector3.one;
+                exitButton.anchoredPosition = exitRestPosition;
+            });
     }
 
     private void ShowExit()

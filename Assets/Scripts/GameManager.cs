@@ -70,7 +70,7 @@ public class GameManager : MonoBehaviour
 
     public bool CanDrag
     {
-        get { return state == State.Playing && !isPaused; }
+        get { return state == State.Playing && !isPaused && !TutorialPanel.Open; }
     }
 
     private bool UsesHealthBar
@@ -88,6 +88,10 @@ public class GameManager : MonoBehaviour
         SetTitle(winPanel, winTitleText, "Level " + level + " Completed");
         SetTitle(losePanel, loseTitleText, "Level " + level + " Failed");
 
+        ResultPanelStyler.Apply(winPanel, true);
+        ResultPanelStyler.Apply(losePanel, false);
+        ButtonFX.InstallAll();
+
         zoneImages = new Image[] { zoneLeft.GetComponent<Image>(), zoneRight.GetComponent<Image>() };
         zoneImages[0].color = ZoneEmpty;
         zoneImages[1].color = ZoneEmpty;
@@ -97,7 +101,15 @@ public class GameManager : MonoBehaviour
             wandBaseRotation = wand.localRotation;
 
             Image wandImage = wand.GetComponent<Image>();
-            if (wandImage != null) wandImage.raycastTarget = false;
+            if (wandImage != null)
+            {
+                wandImage.raycastTarget = false;
+                if (SkinData.Equipped(SkinKind.Wand) > 0)
+                {
+                    wandImage.sprite = WandSkinSprites.Build(SkinData.EquippedWandTint, wand.sizeDelta, wandTipOffset);
+                }
+                wandImage.color = Color.white;
+            }
         }
 
         CreateTouchArea();
@@ -120,6 +132,22 @@ public class GameManager : MonoBehaviour
 
         BuildLevel();
         UpdateHud(false);
+
+        // İlk oyunda kısa "How to Play" kartı
+        TutorialPanel.ResetOpenState();
+        if (TutorialPanel.ShouldShow)
+        {
+            Canvas rootCanvas = zoneLeft.GetComponentInParent<Canvas>();
+            if (rootCanvas != null) rootCanvas = rootCanvas.rootCanvas;
+            TMP_FontAsset font = levelText != null ? levelText.font : null;
+            if (losePanel != null)
+            {
+                Transform loseTitle = losePanel.transform.Find("Window/TitleText");
+                TMP_Text loseText = loseTitle != null ? loseTitle.GetComponent<TMP_Text>() : null;
+                if (loseText != null) font = loseText.font;
+            }
+            if (rootCanvas != null) TutorialPanel.Show(rootCanvas.transform, font);
+        }
     }
 
     private void Update()
@@ -236,6 +264,7 @@ public class GameManager : MonoBehaviour
         }
 
         Sprite sprite = triangles ? ShapeSprites.Triangle : ShapeSprites.Circle;
+        sprite = SkinData.ShapeSprite(sprite);
 
         const int cols = 3;
         int rows = Mathf.CeilToInt(order.Count / (float)cols);
@@ -723,4 +752,5 @@ public class GameManager : MonoBehaviour
         DOTween.KillAll();
         SceneManager.LoadScene("MainMenu");
     }
-}
+}
+
