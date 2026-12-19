@@ -132,6 +132,14 @@ public class GameManager : MonoBehaviour
 
         BuildLevel();
         UpdateHud(false);
+        RectTransform[] heartsRef = null;
+        if (hearts != null && hearts.Length > 0 && hearts[0] != null)
+        {
+            heartsRef = new RectTransform[hearts.Length];
+            for (int i = 0; i < hearts.Length; i++) heartsRef[i] = hearts[i] != null ? hearts[i].rectTransform : null;
+        }
+        else if (healthImage != null) heartsRef = new RectTransform[] { healthImage.rectTransform };
+        LevelBadge.Build(heartsRef, level);
 
         // İlk oyunda kısa "How to Play" kartı
         TutorialPanel.ResetOpenState();
@@ -742,6 +750,18 @@ public class GameManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         DOTween.KillAll();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    // Level Completed > Continue: ana menüye dönmeden direkt sıradaki leveli açar.
+    public void NextLevel()
+    {
+        Time.timeScale = 1f;
+        DOTween.KillAll();
+        // Coin zaten eklendi; menüde uçuş animasyonu beklemesin.
+        GameData.PendingCoinGain = 0;
+        GameData.PendingCoinStart = 0;
+        GameData.PlayLevel = GameData.CurrentLevel;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 

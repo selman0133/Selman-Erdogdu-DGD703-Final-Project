@@ -66,7 +66,7 @@ public static class ResultPanelStyler
         Image ribbon = UIKit.MakeImage("Ribbon", window, new Vector2(0f, 310f), new Vector2(790f, 310f), BigPanel, ribbonColor, true);
         // Ödül kutusu, kurdele ile (alttaki) buton arasında eşit boşlukla ortalanır.
         float ribbonBottom = 310f - 166f;
-        float buttonTop = win ? (-371f + 55f) : (-301f + 55f);
+        float buttonTop = -301f + 55f;
         float rewardY = Mathf.Round((ribbonBottom + buttonTop) / 2f);
 
         Image reward = UIKit.MakeImage("RewardPanel", window, new Vector2(0f, rewardY), new Vector2(660f, 320f), BigPanel, new Color(0.06f, 0.18f, 0.4f, 0.75f), true);
@@ -115,8 +115,10 @@ public static class ResultPanelStyler
 
         if (win)
         {
-            Center(window.Find("ContinueButton"), new Vector2(0f, -371f));
+            Center(window.Find("ContinueButton"), new Vector2(0f, -301f));
             StyleActionButton(window.Find("ContinueButton"), "Continue");
+            BuildWinMainMenuButton(window);
+            BindContinueToNextLevel(window.Find("ContinueButton"));
         }
         else
         {
@@ -156,6 +158,40 @@ public static class ResultPanelStyler
             label.color = Color.white;
             UIKit.Outlined(label);
         }
+    }
+
+    // Win ekranına, Level Failed'deki gibi Main Menu butonu ekler (sahnede böyle bir buton yok).
+    // Continue sahnede ana menüye bağlı; kaldırıp sıradaki levele bağlar.
+    private static void BindContinueToNextLevel(Transform continueButton)
+    {
+        if (continueButton == null) return;
+        Button button = continueButton.GetComponent<Button>();
+        GameManager manager = Object.FindFirstObjectByType<GameManager>();
+        if (button == null || manager == null) return;
+
+        button.onClick.RemoveAllListeners();
+        for (int i = button.onClick.GetPersistentEventCount() - 1; i >= 0; i--)
+        {
+            button.onClick.SetPersistentListenerState(i, UnityEngine.Events.UnityEventCallState.Off);
+        }
+        button.onClick.AddListener(manager.NextLevel);
+    }
+
+    private static void BuildWinMainMenuButton(Transform window)
+    {
+        if (window.Find("MainMenuButton") != null) return;
+
+        Button button = UIKit.MakeButton("MainMenuButton", window, new Vector2(0f, -441f), ButtonSize,
+            new Color(0.3f, 0.72f, 0.98f, 1f), "Main Menu", 58f);
+
+        TMP_Text label = button.GetComponentInChildren<TMP_Text>(true);
+        if (label != null) UIKit.Outlined(label);
+
+        PressScale press = button.GetComponent<PressScale>();
+        if (press != null) press.Sink = true;
+
+        GameManager manager = Object.FindFirstObjectByType<GameManager>();
+        if (manager != null) button.onClick.AddListener(manager.GoToMainMenu);
     }
 
     private static readonly Vector2 ButtonSize = new Vector2(520f, 110f);
@@ -229,6 +265,7 @@ public static class ResultPanelStyler
         rt.anchoredPosition = position;
     }
 }
+
 
 
 

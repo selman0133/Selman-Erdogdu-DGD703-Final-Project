@@ -41,6 +41,7 @@ public class ShopPanel : MonoBehaviour
     private Image tabShapeImage;
     private TMP_Text tabWandLabel;
     private TMP_Text tabShapeLabel;
+    private TMP_Text shapeCaptionLabel;
     private Image previewWand;
     private readonly Image[] previewShapes = new Image[6];
 
@@ -152,7 +153,9 @@ public class ShopPanel : MonoBehaviour
             previewShapes[i] = shape;
         }
 
-        captionLabel = UIKit.MakeText("Caption", card.transform, new Vector2(0f, -118f), new Vector2(860f, 44f), "", 36f, UIKit.Navy);
+        // Yazılar kendi nesnelerinin tam altında: Wand yazısı değneğin, Shapes yazısı şekillerin altında ortalı.
+        captionLabel = UIKit.MakeText("Caption", card.transform, new Vector2(-300f, -118f), new Vector2(380f, 44f), "", 34f, UIKit.Navy);
+        shapeCaptionLabel = UIKit.MakeText("ShapeCaption", card.transform, new Vector2(175f, -118f), new Vector2(440f, 44f), "", 34f, UIKit.Navy);
     }
 
     // ---------- Yenileme ----------
@@ -205,7 +208,8 @@ public class ShopPanel : MonoBehaviour
                 .SetUpdate(true).SetLink(previewWand.gameObject);
         }
 
-        captionLabel.text = "Wand: " + SkinData.Wands[wandIndex].Name + "   |   Shapes: " + SkinData.Shapes[shapeIndex].Name;
+        captionLabel.text = "Wand: " + SkinData.Wands[wandIndex].Name;
+        shapeCaptionLabel.text = "Shapes: " + SkinData.Shapes[shapeIndex].Name;
     }
 
     // Değnek görseli: Classic orijinal sprite, diğerleri kodla çizilen renkli değnek (oyundakiyle aynı).
