@@ -90,7 +90,7 @@ public class MainMenuUI : MonoBehaviour
 
             RectTransform rt = (RectTransform)go.transform;
             rt.sizeDelta = Vector2.one * coinSize;
-            rt.position = start + new Vector3(Random.Range(-120f, 120f), Random.Range(-60f, 120f), 0f);
+            rt.position = start + new Vector3(Random.Range(-120f, 120f), Random.Range(-60f, 120f), 0f) * canvas.transform.lossyScale.x;
             rt.localScale = Vector3.zero;
 
             Image img = go.GetComponent<Image>();
