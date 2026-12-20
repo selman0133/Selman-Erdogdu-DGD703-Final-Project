@@ -6,6 +6,7 @@ Name: Selman Erdoğdu · Student No: 240404033 · GitHub: selman0133
 Unity version: 6000.6.10f1  
 Playable build (Windows): https://github.com/selman0133/Selman-Erdogdu-DGD703-Final-Project/releases/tag/v0.2-playtest  
 Figma board: https://www.figma.com/design/6UcTdHCFJu7EVXSyU40bMx/Lumi-Board?node-id=0-1&t=lvgOvzykL5hP6SAA-1  
+Gameplay video: `Video/Selman-Erdogdu-Gameplay.mp4`  
 
 ## 1. Concept
 Lumi is a portrait mobile sorting puzzle game. Each level starts with one shape in two colours (for example 10 green and 10 pink triangles) mixed together in the middle of a wooden table. The player moves a wand and pushes the shapes with its tip to the left or right side so that each colour ends up on its own side. The goal is to sort every shape in all three levels without running out of lives.
@@ -16,7 +17,7 @@ Lumi is a portrait mobile sorting puzzle game. Each level starts with one shape 
 - Lose when: all 3 lives are lost (each wrong-colour shape that enters a zone costs one) or the player runs out of moves
 - Moves: every shape that enters a zone counts as one move. Limits: 25 moves in Level 1, 23 in Level 2 and 33 in Level 3.
 - Mistake feedback: the wrong shape flashes red and returns to the middle, and the health bar shakes and loses a heart.
-- Reward: completing a level earns 20 coins. After Continue, the Main Menu shows the coins flying into the total counter with a sound, and the level button shows the next level.
+- Reward: completing a level earns 20 coins. Continue starts the next level straight away; Main Menu shows the coins flying into the total counter with a sound, and the level button shows the next level.
 - Progress is saved. After Level 3 the coins are kept and the level button stays on Level 3. Settings > Reset Progress (with a Cancel / Reset confirmation card) sets the game back to Level 1, 0 coins and no skins, and shows the tutorial again.
 - Shop: coins can be spent on wand skins and shape skins (Classic is free). A bought skin can be equipped and is used in the game.
 - Tutorial: the first time the game is played, a short "How to Play" card explains the controls in 3 steps.
@@ -64,10 +65,13 @@ Assets/
   Fonts/
   Prefabs/
   Audio/
+Video/
+  Selman-Erdogdu-Gameplay.mp4
 ```
 
 - Scenes in Build order: 0 Splash · 1 MainMenu · 2 Game
 - Naming: PascalCase, no spaces, no Turkish characters (e.g. `UI_Button_Play.png`, `PauseMenu.cs`)
+- Responsive: the Canvas Scaler uses a 1080x1920 reference with Expand, and `ViewportFitter.cs` keeps the game in a centred 9:16 frame on wide or resized windows, with solid bars on the sides.
 
 ## 7. Screen List
 
@@ -76,9 +80,9 @@ Assets/
 | 1 | Splash | Lumi logo, loading bar | Main Menu (auto) | Done |
 | 2 | Main Menu | Level button (shows the next level), Settings gear, Exit button (appears after the first tap on the gear), total coins, bottom navigation (Shop, Home, Leaderboard) | Game, Settings, Shop, Leaderboard, Quit | Done |
 | 3 | Settings | Music, Sound and Vibration toggles (on / off), Reset Progress (opens a Cancel / Reset confirm card), Back (X button) | Main Menu | Done |
-| 4 | Game | Health bar (3 hearts), moves left, Pause button, wooden table with two sorting zones and the wand | Pause, Win, Lose | Done |
+| 4 | Game | "Level N" label above the hearts, health bar (3 hearts), moves left, Pause button, wooden table with two sorting zones and the wand | Pause, Win, Lose | Done |
 | 5 | Pause | Music, Sound and Vibration toggles, Continue, Main Menu | Game, Main Menu | Done |
-| 6 | Win | "Level N Completed" ribbon, 3 stars that fly in, coins earned, Continue | Main Menu | Done |
+| 6 | Win | "Level N Completed" ribbon, 3 stars that fly in, coins earned, Continue, Main Menu | Game (next level), Main Menu | Done |
 | 7 | Lose | "Level N Failed" ribbon, coins lost, Try again, Main Menu | Game, Main Menu | Done |
 | 8 | Shop | Coin total, preview of the equipped wand and shapes, Wands / Shapes tabs, skin cards with prices, Buy / Equip button, close button | Main Menu | Done |
 | 9 | Leaderboard | "Coming Soon" placeholder page, close button | Main Menu | Placeholder |

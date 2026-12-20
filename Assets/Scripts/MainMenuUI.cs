@@ -50,12 +50,22 @@ public class MainMenuUI : MonoBehaviour
 
         if (GameData.PendingCoinGain > 0 && coinText != null)
         {
-            PlayCoinReward();
+            // Arayüz yerleşimi (Canvas / kamera) oturduktan sonra başlasın ki hedef konum doğru okunsun.
+            coinText.text = GameData.PendingCoinStart.ToString();
+            StartCoroutine(PlayCoinRewardNextFrame());
         }
         else
         {
             Refresh();
         }
+    }
+
+    private System.Collections.IEnumerator PlayCoinRewardNextFrame()
+    {
+        yield return null;
+        yield return new WaitForEndOfFrame();
+        Canvas.ForceUpdateCanvases();
+        PlayCoinReward();
     }
 
     // Level kazanınca: coinler ekranın ortasından toplam coin göstergesine uçar.
@@ -78,7 +88,6 @@ public class MainMenuUI : MonoBehaviour
 
         int count = Mathf.Max(1, flyingCoins);
         int perCoin = Mathf.Max(1, gain / count);
-        Vector3 target = coinText.transform.position;
         Vector3 start = canvas.transform.position;
         int reached = 0;
 
@@ -110,9 +119,12 @@ public class MainMenuUI : MonoBehaviour
             Sequence seq = DOTween.Sequence().SetLink(go);
             seq.AppendInterval(delay);
             seq.Append(rt.DOScale(1f, 0.15f).SetEase(Ease.OutBack));
-            seq.Append(rt.DOMove(target, 0.55f).SetEase(Ease.InCubic));
-            seq.OnComplete(() =>
+            // Hedef (sol üstteki toplam coin) uçuş başlarken güncel konumundan okunur.
+            seq.AppendCallback(() =>
             {
+                if (rt == null || coinText == null) return;
+                rt.DOMove(coinText.transform.position, 0.55f).SetEase(Ease.InCubic).SetLink(go).OnComplete(() =>
+                {
                 reached++;
                 if (AudioManager.Instance != null) AudioManager.Instance.PlayCoin(1f + reached * 0.06f);
                 total += (reached == count) ? gain - perCoin * (count - 1) : perCoin;
@@ -123,6 +135,7 @@ public class MainMenuUI : MonoBehaviour
                     coinText.transform.DOPunchScale(Vector3.one * 0.2f, 0.25f, 6, 0.8f).SetLink(coinText.gameObject);
                 }
                 Destroy(go);
+                });
             });
         }
     }
