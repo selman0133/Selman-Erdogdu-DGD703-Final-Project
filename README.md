@@ -54,7 +54,7 @@ Levels:
 | Font(s) | Fredoka (titles and body) |
 | Colours | #B5DFFF (background), #00B103 (buttons), #4289BF (panels and blue accent), #E10000 (lives and warnings), #FFFFFF (text and board) |
 | Button style | Rounded, glossy green with a light border (blue for secondary buttons, red for Exit and Reset) |
-| Reference resolution | 1080 × 1920 (portrait), Match 0.5 |
+| Reference resolution | 1080 × 1920 (portrait), Scale With Screen Size, Expand (kept in a 9:16 frame by ViewportFitter.cs) |
 
 ## 6. Project Structure
 ```
